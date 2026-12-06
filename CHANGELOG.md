@@ -18,7 +18,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Changed
 
 - References to reusable workflows, container images, Renovate presets and the GitHub API name the renamed organisation `lufox-digital`.
-- The company name in licence files, copyright and SPDX lines, package metadata and the README is now Lufox Digital GmbH (formerly Netresearch DTT GmbH), with links to <https://www.lufox.de/>. Package names and repository URLs are unchanged.
+- The company name in licence files, copyright and SPDX lines, package metadata and the README is now Lufox Digital GmbH (formerly Netresearch DTT GmbH), with links to <https://www.lufox.de/>. Package names are unchanged, and repository URLs name the renamed organisation `lufox-digital`.
 - The Python benchmark and test scripts pass `ty check` with zero diagnostics. `ty.toml` adds `benchmarks/agent-economics/efficiency` as an import root, and the fixes narrow optional values and annotate dictionaries the checker inferred too narrowly; behaviour is unchanged.
 - The repository has no top-level `bin/` directory any more. The claude.ai organization marketplace import skipped the plugin because of that directory. Claude Code puts a plugin's `bin/` on `PATH`, but a plugin install has no `vendor/`, so that executable could not run any parsing command there.
 
