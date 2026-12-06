@@ -9,6 +9,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-06
+
+### Upgrading from 2.0
+
+- The command-line entry point moved from `bin/php-ast-edit` to `cli/php-ast-edit`. A source checkout calls `cli/php-ast-edit`; Composer still installs `vendor/bin/php-ast-edit`, and the release PHAR and the skill wrapper resolve the new path. The release runtime archive carries `runtime/cli/` instead of `runtime/bin/`.
+
+### Changed
+
+- References to reusable workflows, container images, Renovate presets and the GitHub API name the renamed organisation `lufox-digital`.
+- The company name in licence files, copyright and SPDX lines, package metadata and the README is now Lufox Digital GmbH (formerly Netresearch DTT GmbH), with links to <https://www.lufox.de/>. Package names and repository URLs are unchanged.
+- The Python benchmark and test scripts pass `ty check` with zero diagnostics. `ty.toml` adds `benchmarks/agent-economics/efficiency` as an import root, and the fixes narrow optional values and annotate dictionaries the checker inferred too narrowly; behaviour is unchanged.
+- The repository has no top-level `bin/` directory any more. The claude.ai organization marketplace import skipped the plugin because of that directory. Claude Code puts a plugin's `bin/` on `PATH`, but a plugin install has no `vendor/`, so that executable could not run any parsing command there.
+
 ## [2.0.2] - 2026-11-20
 
 ### Changed
@@ -306,7 +319,8 @@ The historical figures below come from reported controlled runs comparing succes
 - `php-structured-edit` Agent Skill with the operation reference and a wrapper resolving the repository binary, `vendor/bin`, a local PHAR, or `PATH`.
 - PHAR build via `scripts/build-phar.php`.
 
-[Unreleased]: https://github.com/netresearch/php-ast-edit-skill/compare/v2.0.2...HEAD
+[Unreleased]: https://github.com/netresearch/php-ast-edit-skill/compare/v3.0.0...HEAD
+[3.0.0]: https://github.com/netresearch/php-ast-edit-skill/compare/v2.0.2...v3.0.0
 [2.0.2]: https://github.com/netresearch/php-ast-edit-skill/compare/v2.0.1...v2.0.2
 [2.0.1]: https://github.com/netresearch/php-ast-edit-skill/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/netresearch/php-ast-edit-skill/compare/v1.0.1...v2.0.0
