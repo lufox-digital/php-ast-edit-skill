@@ -25,7 +25,7 @@ Read-only shell work is untouched: `cat`, `grep`, `php -l`, `git diff` and frien
       {
         "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash",
         "hooks": [
-          {"type": "command", "command": "uv run /path/to/php-ast-edit-skill/hooks/php-ast-only.py || true"}
+          {"type": "command", "command": "PY=$(env -u VIRTUAL_ENV -u CONDA_PREFIX uv python find --system --directory /path/to/php-ast-edit-skill \">=3.11\") && env -u VIRTUAL_ENV -u CONDA_PREFIX uv run --python \"$PY\" /path/to/php-ast-edit-skill/hooks/php-ast-only.py || true"}
         ]
       }
     ]
@@ -35,7 +35,7 @@ Read-only shell work is untouched: `cat`, `grep`, `php -l`, `git diff` and frien
 
 Put it in `~/.claude/settings.json` for every project, or in a project's `.claude/settings.json` to scope it to one repository.
 
-The command needs [uv](https://docs.astral.sh/uv/), which runs the hook on Python 3.11 or later whatever `python3` is on the host. `|| true` keeps the gate fail-open (see below): when uv cannot find or download a matching Python it exits 2, and Claude Code treats exit 2 as a block.
+The command needs [uv](https://docs.astral.sh/uv/) and a system Python 3.11 or later. The first step picks that interpreter; the second runs the hook with it. Claude Code runs a hook in the session's directory, and a plain `uv run` there would execute the interpreter of a `.venv` that uv finds in that directory or a parent, so a cloned repository could run its own code; `env -u VIRTUAL_ENV -u CONDA_PREFIX` and `--python "$PY"` prevent that. `|| true` keeps the gate fail-open (see below): when uv finds no matching Python it exits 2, and Claude Code treats exit 2 as a block.
 
 ## Other harnesses
 
