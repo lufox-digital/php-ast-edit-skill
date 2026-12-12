@@ -9,6 +9,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [3.0.1] - 2026-12-12
+
+### Security
+
+- The Claude Code hook command in `references/enforcement.md` picks a system Python 3.11 or later with `uv python find --system` and runs the gate with `uv run --python "$PY"`, with `VIRTUAL_ENV` and `CONDA_PREFIX` unset. The earlier `uv run /path/to/php-ast-only.py` started in the session's directory and executed the interpreter of a `.venv` that uv found there or in a parent, so a cloned repository could run its own code before every tool call. Replace the line in your `settings.json` with the new one.
+
 ## [3.0.0] - 2026-12-06
 
 ### Upgrading from 2.0
@@ -319,7 +325,8 @@ The historical figures below come from reported controlled runs comparing succes
 - `php-structured-edit` Agent Skill with the operation reference and a wrapper resolving the repository binary, `vendor/bin`, a local PHAR, or `PATH`.
 - PHAR build via `scripts/build-phar.php`.
 
-[Unreleased]: https://github.com/netresearch/php-ast-edit-skill/compare/v3.0.0...HEAD
+[Unreleased]: https://github.com/netresearch/php-ast-edit-skill/compare/v3.0.1...HEAD
+[3.0.1]: https://github.com/netresearch/php-ast-edit-skill/compare/v3.0.0...v3.0.1
 [3.0.0]: https://github.com/netresearch/php-ast-edit-skill/compare/v2.0.2...v3.0.0
 [2.0.2]: https://github.com/netresearch/php-ast-edit-skill/compare/v2.0.1...v2.0.2
 [2.0.1]: https://github.com/netresearch/php-ast-edit-skill/compare/v2.0.0...v2.0.1
