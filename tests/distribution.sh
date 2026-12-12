@@ -69,10 +69,13 @@ mkdir -p "$WORK/source"
 cp -R "$ROOT/cli" "$ROOT/src" "$ROOT/skills" "$WORK/source/"
 cp "$ROOT/composer.json" "$ROOT/LICENSE-MIT" "$ROOT/LICENSE-CC-BY-SA-4.0" "$WORK/source/"
 mkdir -p "$WORK/consumer"
-jq -n --arg source "$WORK/source" '{
+# Give the candidate its own version: Composer refuses a version that a
+# published security advisory covers, and 1.0.0 is in GHSA-w99g-65rp-3q5f.
+CANDIDATE_VERSION="$(jq -r '.version' "$ROOT/plugin.json")"
+jq -n --arg source "$WORK/source" --arg version "$CANDIDATE_VERSION" '{
   name:"php-ast-edit/distribution-test",
-  repositories:[{type:"path",url:$source,options:{symlink:false,versions:{"netresearch/php-ast-edit-skill":"1.0.0"}}}],
-  require:{"netresearch/php-ast-edit-skill":"1.0.0"},
+  repositories:[{type:"path",url:$source,options:{symlink:false,versions:{"netresearch/php-ast-edit-skill":$version}}}],
+  require:{"netresearch/php-ast-edit-skill":$version},
   config:{"allow-plugins":false}
 }' > "$WORK/consumer/composer.json"
 composer install --working-dir="$WORK/consumer" --no-dev --no-plugins --no-scripts --no-interaction --no-progress --quiet
