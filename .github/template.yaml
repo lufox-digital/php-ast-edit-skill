@@ -19,3 +19,5 @@ template: skill
 intentional-drift:
   - path: .github/workflows/release.yml
     reason: builds, tests, signs and attests the PHP release packages itself instead of calling the shared release workflow
+  - path: .github/workflows/tests.yml
+    reason: php_glob is narrowed to the entrypoint tests/run.php; the other PHP files under tests/ are fixtures
