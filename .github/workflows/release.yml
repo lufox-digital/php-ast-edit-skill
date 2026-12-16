@@ -82,7 +82,7 @@ jobs:
       # One call uploads every verified asset and fails on an unmatched pattern;
       # the shared release workflow of netresearch/skill-repo-skill uses the same action.
       - name: Publish all verified assets together # zizmor: ignore[superfluous-actions]
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           tag_name: ${{ github.ref_name }}
           files: dist/releases/*
