@@ -5,6 +5,7 @@
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -135,7 +136,11 @@ class EvidenceTests(unittest.TestCase):
 
     def test_rename_applies_inside_a_project(self):
         """The engine counts callers across a repository and refuses a bare declaration."""
-        subprocess.run(["git", "init", "-q", str(self.base)], check=True)
+        # Without the GIT_* variables of a caller, such as a Git hook. Staged, because
+        # an ignore rule of the user could hide the files from the engine.
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        for args in (["init", "-q", "."], ["add", "-f", "--", self.root.name]):
+            subprocess.run(["git", *args], cwd=self.base, env=env, check=True)
         result, status = intent.apply_plan(self.planned(), self.state)
         self.assertEqual(0, status, result)
         self.assertEqual("passed", result["exact_edit_match"]["status"])
