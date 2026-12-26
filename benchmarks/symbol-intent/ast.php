@@ -139,6 +139,8 @@ function intentTranslateFile(array $file, string $root, string $newName, string 
             'target' => ['ref' => $location->path, 'kind' => 'Identifier'],
             'expect' => ['name' => $actual, 'type' => 'Identifier'],
             'value' => $newName,
+            // The resolved callers are edits of their own in this transaction.
+            ...$location->parent instanceof Stmt\ClassMethod ? ['declarationOnly' => true] : [],
         ];
     }
 
