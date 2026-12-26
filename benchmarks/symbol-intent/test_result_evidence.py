@@ -133,6 +133,13 @@ class EvidenceTests(unittest.TestCase):
         self.assertIn("😀 Keep fetch in unrelated text.", source)
         self.assertIn("$second->fetch()", source)
 
+    def test_rename_applies_inside_a_project(self):
+        """The engine counts callers across a repository and refuses a bare declaration."""
+        subprocess.run(["git", "init", "-q", str(self.base)], check=True)
+        result, status = intent.apply_plan(self.planned(), self.state)
+        self.assertEqual(0, status, result)
+        self.assertEqual("passed", result["exact_edit_match"]["status"])
+
     def test_exact_match_cannot_certify_an_omitted_reference(self):
         result, status = intent.apply_plan(
             self.planned(include_caller=False), self.state
