@@ -42,9 +42,30 @@ function check(string $name, bool $condition, string $detail = ''): void
     }
     $problems[] = $name . ($detail === '' ? '' : ': ' . $detail);
 }
-function workspace(): string
+
+/** A temporary directory with no repository or project around it; TMPDIR can lie in a checkout. */
+function outsideRepository(): string
 {
-    $dir = sys_get_temp_dir() . '/php-ast-edit-fmt-' . bin2hex(random_bytes(6));
+    foreach ([sys_get_temp_dir(), '/tmp', '/var/tmp', '/dev/shm'] as $candidate) {
+        $current = $directory = realpath($candidate);
+
+        if ($directory === false || !is_writable($directory)) {
+            continue;
+        }
+
+        while (!file_exists($current . '/.git') && !file_exists($current . '/composer.json')) {
+            if (dirname($current) === $current) {
+                return $directory;
+            }
+            $current = dirname($current);
+        }
+    }
+
+    throw new RuntimeException('No writable temporary directory outside a repository.');
+}
+function workspace(?string $parent = null): string
+{
+    $dir = ($parent ?? sys_get_temp_dir()) . '/php-ast-edit-fmt-' . bin2hex(random_bytes(6));
     mkdir($dir, 0700, true);
     // A repository root, so the marker lands where RepositoryConfig looks for it.
     file_put_contents($dir . '/composer.json', "{}\n");
@@ -974,7 +995,7 @@ foreach ($cases as $label => [$source, $edit, $budget]) {
     removeTree($dir);
 }
 // ---- format and normalize ---------------------------------------------------------------
-$dir = workspace();
+$dir = workspace(outsideRepository());
 file_put_contents($dir . '/a.php', "<?php\nclass  Foo{\npublic function bar(){return 1;}\n}\n");
 $before = (string) file_get_contents($dir . '/a.php');
 $dry = (new Formatter())->format([$dir], 80, true);
@@ -1023,7 +1044,7 @@ check(
     RepositoryConfig::discover($mono . '/packages/a/src/X.php')->path === realpath($mono) . '/' . RepositoryConfig::FILE,
 );
 removeTree($mono);
-$loose = sys_get_temp_dir() . '/php-ast-edit-loose-' . bin2hex(random_bytes(6));
+$loose = outsideRepository() . '/php-ast-edit-loose-' . bin2hex(random_bytes(6));
 mkdir($loose . '/sub', 0700, true);
 file_put_contents($loose . '/.php-ast-edit.json', "{\"canonical\": true}\n");
 file_put_contents($loose . '/sub/c.php', "<?php\n");
