@@ -29,6 +29,6 @@ printf '{"includeCoAuthoredBy":false}\n' > "$cfg/settings.json"
 
 if [[ -n "$skill" ]]; then
   mkdir -p "$cfg/skills"
-  cp -r "$skill" "$cfg/skills/$(basename "$skill")"
+  cp -R "$skill" "$cfg/skills/$(basename "$skill")"
 fi
 echo "$cfg"
