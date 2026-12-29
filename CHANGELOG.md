@@ -32,24 +32,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
-- `benchmarks/skill-invocation/README.md`: with `hooks/php-ast-only.py` installed, a run is judged by three counts instead of the invocation rate — shell calls that run `php-ast-edit`, calls that set `PHP_AST_ONLY_OFF`, and loads of the skill (`Skill` calls and `Read` calls on `SKILL.md`) — because the hook's deny message names the command and a run can use it without loading the skill ([#116](https://github.com/netresearch/php-ast-edit-skill/pull/116))
-- The skill, the `php-ast-edit` CLI and the `php-ast-only.py` hook are unchanged; the release workflow runs harden-runner 2.22.4, cosign-installer 4.1.3 and action-gh-release 3.0.4 ([#108](https://github.com/netresearch/php-ast-edit-skill/pull/108), [#111](https://github.com/netresearch/php-ast-edit-skill/pull/111), [#112](https://github.com/netresearch/php-ast-edit-skill/pull/112), [#113](https://github.com/netresearch/php-ast-edit-skill/pull/113))
+- `benchmarks/skill-invocation/README.md`: with `hooks/php-ast-only.py` installed, a run is judged by three counts instead of the invocation rate — shell calls that run `php-ast-edit`, calls that set `PHP_AST_ONLY_OFF`, and loads of the skill (`Skill` calls and `Read` calls on `SKILL.md`) — because the hook's deny message names the command and a run can use it without loading the skill ([#116](https://github.com/lufox-digital/php-ast-edit-skill/pull/116))
+- The skill, the `php-ast-edit` CLI and the `php-ast-only.py` hook are unchanged; the release workflow runs harden-runner 2.22.4, cosign-installer 4.1.3 and action-gh-release 3.0.4 ([#108](https://github.com/lufox-digital/php-ast-edit-skill/pull/108), [#111](https://github.com/lufox-digital/php-ast-edit-skill/pull/111), [#112](https://github.com/lufox-digital/php-ast-edit-skill/pull/112), [#113](https://github.com/lufox-digital/php-ast-edit-skill/pull/113))
 
 ### Fixed
 
-- `benchmarks/agent_benchmark.py`: the schema validator no longer returns a value on one path of a function that otherwise returns nothing, and `benchmarks/symbol-intent/test_symbol_intent.py` imports `lsp` once ([#114](https://github.com/netresearch/php-ast-edit-skill/pull/114))
+- `benchmarks/agent_benchmark.py`: the schema validator no longer returns a value on one path of a function that otherwise returns nothing, and `benchmarks/symbol-intent/test_symbol_intent.py` imports `lsp` once ([#114](https://github.com/lufox-digital/php-ast-edit-skill/pull/114))
 
 ## [2.0.1] - 2026-11-04
 
 ### Changed
 
-- `hooks/php-ast-only.py` carries a PEP 723 block (`requires-python = ">=3.11"`, no dependencies) and the shebang `#!/usr/bin/env -S uv run --script`, and the wiring documented in `references/enforcement.md` starts it with `uv run /path/to/php-ast-edit-skill/hooks/php-ast-only.py || true`, so it runs on Python 3.11 or later instead of whichever `python3` comes first on `PATH`. The command needs uv; `|| true` keeps the hook fail-open when uv finds no matching Python and exits 2, which Claude Code would treat as a block. What the hook denies and allows is unchanged ([#107](https://github.com/netresearch/php-ast-edit-skill/pull/107))
+- `hooks/php-ast-only.py` carries a PEP 723 block (`requires-python = ">=3.11"`, no dependencies) and the shebang `#!/usr/bin/env -S uv run --script`, and the wiring documented in `references/enforcement.md` starts it with `uv run /path/to/php-ast-edit-skill/hooks/php-ast-only.py || true`, so it runs on Python 3.11 or later instead of whichever `python3` comes first on `PATH`. The command needs uv; `|| true` keeps the hook fail-open when uv finds no matching Python and exits 2, which Claude Code would treat as a block. What the hook denies and allows is unchanged ([#107](https://github.com/lufox-digital/php-ast-edit-skill/pull/107))
 
 ## [2.0.0] - 2026-10-21
 
 ### Changed
 
-- **Breaking (contributors):** the benchmarks and the test suite require Python 3.11 or later; Python 3.10 is no longer supported. The skill, the `php-ast-edit` CLI and the `php-ast-only.py` hook are unchanged ([#100](https://github.com/netresearch/php-ast-edit-skill/pull/100))
+- **Breaking (contributors):** the benchmarks and the test suite require Python 3.11 or later; Python 3.10 is no longer supported. The skill, the `php-ast-edit` CLI and the `php-ast-only.py` hook are unchanged ([#100](https://github.com/lufox-digital/php-ast-edit-skill/pull/100))
 
 ## [1.0.1] - 2026-10-07
 
@@ -168,7 +168,7 @@ Two behaviours of `apply --file` changed. A caller that scripted against the old
 
 ### Measurement note
 
-The historical figures below come from reported controlled runs comparing successive tool builds. The [v0.7.0 release](https://github.com/netresearch/php-ast-edit-skill/releases/tag/v0.7.0) describes twelve separate agent processes and per-run JSON accounting. Publicly inspectable paired raw runs and complete harness configuration have not been located in the inspected release assets, source tree or linked PRs. This does not establish that the authors failed to retain them. These observations are useful development evidence; they are not a reproduced comparison against a competent contextual-patch baseline or general savings claims. The new benchmark protocol records failures, model settings, native usage and independent outcomes before publishing such a comparison.
+The historical figures below come from reported controlled runs comparing successive tool builds. The [v0.7.0 release](https://github.com/lufox-digital/php-ast-edit-skill/releases/tag/v0.7.0) describes twelve separate agent processes and per-run JSON accounting. Publicly inspectable paired raw runs and complete harness configuration have not been located in the inspected release assets, source tree or linked PRs. This does not establish that the authors failed to retain them. These observations are useful development evidence; they are not a reproduced comparison against a competent contextual-patch baseline or general savings claims. The new benchmark protocol records failures, model settings, native usage and independent outcomes before publishing such a comparison.
 
 ## [0.7.0] - 2026-09-06
 
@@ -325,22 +325,22 @@ The historical figures below come from reported controlled runs comparing succes
 - `php-structured-edit` Agent Skill with the operation reference and a wrapper resolving the repository binary, `vendor/bin`, a local PHAR, or `PATH`.
 - PHAR build via `scripts/build-phar.php`.
 
-[Unreleased]: https://github.com/netresearch/php-ast-edit-skill/compare/v3.0.1...HEAD
-[3.0.1]: https://github.com/netresearch/php-ast-edit-skill/compare/v3.0.0...v3.0.1
-[3.0.0]: https://github.com/netresearch/php-ast-edit-skill/compare/v2.0.2...v3.0.0
-[2.0.2]: https://github.com/netresearch/php-ast-edit-skill/compare/v2.0.1...v2.0.2
-[2.0.1]: https://github.com/netresearch/php-ast-edit-skill/compare/v2.0.0...v2.0.1
-[2.0.0]: https://github.com/netresearch/php-ast-edit-skill/compare/v1.0.1...v2.0.0
-[1.0.1]: https://github.com/netresearch/php-ast-edit-skill/compare/v1.0.0...v1.0.1
-[1.0.0]: https://github.com/netresearch/php-ast-edit-skill/compare/v0.9.0...v1.0.0
-[0.9.0]: https://github.com/netresearch/php-ast-edit-skill/compare/v0.8.1...v0.9.0
-[0.8.1]: https://github.com/netresearch/php-ast-edit-skill/compare/v0.8.0...v0.8.1
-[0.8.0]: https://github.com/netresearch/php-ast-edit-skill/compare/v0.7.0...v0.8.0
-[0.7.0]: https://github.com/netresearch/php-ast-edit-skill/compare/v0.6.1...v0.7.0
-[0.6.1]: https://github.com/netresearch/php-ast-edit-skill/compare/v0.6.0...v0.6.1
-[0.6.0]: https://github.com/netresearch/php-ast-edit-skill/compare/v0.5.0...v0.6.0
-[0.5.0]: https://github.com/netresearch/php-ast-edit-skill/compare/v0.4.0...v0.5.0
-[0.4.0]: https://github.com/netresearch/php-ast-edit-skill/compare/v0.3.0...v0.4.0
-[0.3.0]: https://github.com/netresearch/php-ast-edit-skill/compare/v0.2.0...v0.3.0
-[0.2.0]: https://github.com/netresearch/php-ast-edit-skill/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/netresearch/php-ast-edit-skill/releases/tag/v0.1.0
+[Unreleased]: https://github.com/lufox-digital/php-ast-edit-skill/compare/v3.0.1...HEAD
+[3.0.1]: https://github.com/lufox-digital/php-ast-edit-skill/compare/v3.0.0...v3.0.1
+[3.0.0]: https://github.com/lufox-digital/php-ast-edit-skill/compare/v2.0.2...v3.0.0
+[2.0.2]: https://github.com/lufox-digital/php-ast-edit-skill/compare/v2.0.1...v2.0.2
+[2.0.1]: https://github.com/lufox-digital/php-ast-edit-skill/compare/v2.0.0...v2.0.1
+[2.0.0]: https://github.com/lufox-digital/php-ast-edit-skill/compare/v1.0.1...v2.0.0
+[1.0.1]: https://github.com/lufox-digital/php-ast-edit-skill/compare/v1.0.0...v1.0.1
+[1.0.0]: https://github.com/lufox-digital/php-ast-edit-skill/compare/v0.9.0...v1.0.0
+[0.9.0]: https://github.com/lufox-digital/php-ast-edit-skill/compare/v0.8.1...v0.9.0
+[0.8.1]: https://github.com/lufox-digital/php-ast-edit-skill/compare/v0.8.0...v0.8.1
+[0.8.0]: https://github.com/lufox-digital/php-ast-edit-skill/compare/v0.7.0...v0.8.0
+[0.7.0]: https://github.com/lufox-digital/php-ast-edit-skill/compare/v0.6.1...v0.7.0
+[0.6.1]: https://github.com/lufox-digital/php-ast-edit-skill/compare/v0.6.0...v0.6.1
+[0.6.0]: https://github.com/lufox-digital/php-ast-edit-skill/compare/v0.5.0...v0.6.0
+[0.5.0]: https://github.com/lufox-digital/php-ast-edit-skill/compare/v0.4.0...v0.5.0
+[0.4.0]: https://github.com/lufox-digital/php-ast-edit-skill/compare/v0.3.0...v0.4.0
+[0.3.0]: https://github.com/lufox-digital/php-ast-edit-skill/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/lufox-digital/php-ast-edit-skill/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/lufox-digital/php-ast-edit-skill/releases/tag/v0.1.0

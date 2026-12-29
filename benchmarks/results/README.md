@@ -6,7 +6,7 @@
 ## CLI comparison — 6 September 2026
 
 [Raw samples and environment](cli-2026-09-06.json) were collected from clean commit
-[`da7934543231ccd55cd6be8e54a69ffa53de927c`](https://github.com/netresearch/php-ast-edit-skill/commit/da7934543231ccd55cd6be8e54a69ffa53de927c).
+[`da7934543231ccd55cd6be8e54a69ffa53de927c`](https://github.com/lufox-digital/php-ast-edit-skill/commit/da7934543231ccd55cd6be8e54a69ffa53de927c).
 The engine, dependencies, and temporary fixtures were on the Linux filesystem under WSL2.
 The run used PHP 8.5.10, nikic/php-parser 5.8.0, and Python 3.12.3. Xdebug was loaded with
 all modes disabled through `XDEBUG_MODE=off`; the recorded active mode list is `[]`.
